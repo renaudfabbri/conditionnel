@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1A1A2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Quiz — Le conditionnel (A2/B1)</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#12100E; --dk:#1A1A2E; --indigo:#2D2D5E; --violet:#4A3A8A;
+ --lavender:#7A6ABE; --lilac:#ECE9FA; --lilacbd:#D8D4F0; --cream:#F7F6FA; --paper:#FDFCFF;
+ --green:#1A5C2E; --greenlt:#EAF4EE; --greenbd:#BFE0CB;
+ --red:#A02020; --redlt:#FBEAE8; --redbd:#F0C8C4;
+ --amber:#9A6010; --amberlt:#FDF3DC;
+ --border:#E2DEF2; --muted:#7A7090;
+ --sh:0 4px 22px rgba(26,26,46,.10); --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;padding-bottom:40px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,var(--dk),var(--violet));color:#fff;box-shadow:var(--sh)}
+header .wrap{padding:14px 16px;display:flex;align-items:center;gap:12px}
+.logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.28rem;letter-spacing:.2px}
+.tag{font-size:.78rem;opacity:.85;font-weight:500}
+.tag b{background:rgba(255,255,255,.16);padding:2px 9px;border-radius:999px;font-weight:700}
+.prog-wrap{position:sticky;top:54px;z-index:25;background:var(--paper);border-bottom:1px solid var(--border);display:none}
+.prog-wrap .wrap{padding:9px 16px;display:flex;align-items:center;gap:12px;font-size:.8rem;color:var(--muted);font-weight:600}
+.prog-track{flex:1;height:8px;background:var(--lilacbd);border-radius:999px;overflow:hidden}
+.prog-bar{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--lavender));border-radius:999px;transition:width .35s ease}
+main .wrap{padding-top:22px}
+.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);padding:22px;margin-bottom:18px}
+h1{font-family:'Playfair Display',serif;font-size:1.9rem;line-height:1.15;margin-bottom:6px;color:var(--dk)}
+.sub{color:var(--muted);font-size:.98rem;margin-bottom:18px}
+.hero{width:100%;border-radius:14px;display:block;margin:4px 0 18px}
+.intro{font-size:1rem;margin-bottom:14px}
+.series-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:6px 0 20px}
+.series-list li{display:flex;gap:12px;align-items:flex-start;background:var(--lilac);border:1px solid var(--lilacbd);border-radius:12px;padding:12px 14px}
+.series-list .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.series-list .t{font-weight:600;color:var(--dk)}
+.series-list .d{font-size:.86rem;color:var(--muted)}
+label.fld{display:block;font-weight:600;margin-bottom:7px;font-size:.95rem}
+input[type=text]{width:100%;padding:14px 16px;font-size:1.05rem;font-family:inherit;border:2px solid var(--lilacbd);border-radius:12px;background:#fff;outline:none}
+input[type=text]:focus{border-color:var(--violet)}
+.err{color:var(--red);font-size:.86rem;margin-top:7px;display:none;font-weight:600}
+.btn{display:block;width:100%;padding:15px;font-size:1.05rem;font-weight:700;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--violet),var(--lavender));border:none;border-radius:12px;cursor:pointer;margin-top:16px;transition:transform .12s ease,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(74,58,138,.35)}
+.btn.sec{background:#fff;color:var(--violet);border:2px solid var(--lilacbd)}
+/* Rappel grammatical — visible pendant toute la série */
+.rappel{background:var(--lilac);border:1px solid var(--lilacbd);border-left:5px solid var(--violet);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.rappel-head{display:flex;align-items:center;gap:9px;padding:12px 16px;cursor:pointer;user-select:none}
+.rappel-head .pin{font-size:1.05rem}
+.rappel-head .rt{font-weight:700;color:var(--dk);font-size:.96rem;flex:1}
+.rappel-head .arrow{color:var(--violet);font-size:.8rem;font-weight:700}
+.rappel-body{padding:0 16px 14px;font-size:.92rem;color:#2B2740}
+.rappel-body p{margin:8px 0}
+.rappel-body ul{margin:6px 0 6px 4px;list-style:none}
+.rappel-body li{padding:3px 0 3px 18px;position:relative}
+.rappel-body li:before{content:"›";position:absolute;left:2px;color:var(--violet);font-weight:700}
+.rappel-body .ex{background:#fff;border:1px dashed var(--lilacbd);border-radius:9px;padding:8px 11px;color:var(--indigo)}
+.rappel-body .form{display:inline-block;background:var(--violet);color:#fff;padding:3px 10px;border-radius:8px;font-weight:700;font-size:.9rem}
+.rappel-body .warn{background:var(--amberlt);border:1px solid #ECD9A6;border-radius:9px;padding:8px 11px;color:#7A4E0A}
+/* Question */
+.qbadges{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.badge{font-size:.74rem;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--indigo);color:#fff}
+.badge.alt{background:var(--lilac);color:var(--violet);border:1px solid var(--lilacbd)}
+.q-text{font-size:1.12rem;font-weight:600;color:var(--dk);margin-bottom:16px;line-height:1.45}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:13px 15px;font-size:1rem;font-family:inherit;color:var(--ink);background:#fff;border:2px solid var(--lilacbd);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--lavender);background:var(--lilac)}
+.opt .ltr{flex:none;width:30px;height:30px;border-radius:50%;background:var(--lilac);color:var(--violet);font-weight:700;display:flex;align-items:center;justify-content:center}
+.opt .otxt{flex:1}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--green);background:var(--greenlt)} .opt.ok .ltr{background:var(--green);color:#fff}
+.opt.ko{border-color:var(--red);background:var(--redlt)} .opt.ko .ltr{background:var(--red);color:#fff}
+.opt.show-ok{border-color:var(--green);background:var(--greenlt);opacity:.92} .opt.show-ok .ltr{background:var(--green);color:#fff}
+.fb{display:none;margin-top:16px;padding:13px 15px;border-radius:12px;font-size:.95rem}
+.fb.on{display:block;animation:up .25s ease}
+.fb.ok{background:var(--greenlt);border:1px solid var(--greenbd);color:#13491F}
+.fb.ko{background:var(--redlt);border:1px solid var(--redbd);color:#7A1A1A}
+.nxt{display:none}
+.nxt.on{display:block;animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Résultats */
+.score-big{text-align:center;padding:8px 0 4px}
+.score-num{font-family:'Playfair Display',serif;font-weight:900;font-size:3.2rem;color:var(--violet);line-height:1}
+.score-pct{font-size:1.1rem;color:var(--muted);font-weight:600;margin-top:4px}
+.res-msg{text-align:center;font-size:1rem;color:var(--dk);margin:12px 0 6px;font-weight:500}
+.brk{margin:14px 0}
+.brk-top{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+.brk-name{font-weight:600;color:var(--dk)} .brk-sc{font-weight:700;color:var(--muted)}
+.bt{height:11px;background:var(--lilacbd);border-radius:999px;overflow:hidden}
+.bf{height:100%;border-radius:999px;transition:width .5s ease}
+.bf.g{background:linear-gradient(90deg,var(--green),#3EA065)}
+.bf.m{background:linear-gradient(90deg,var(--amber),#E8A83E)}
+.bf.l{background:linear-gradient(90deg,var(--red),#D05050)}
+.foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="logo">Le conditionnel</span>
+  <span class="tag">Demandes polies &amp; hypothèses &middot; <b>A2/B1</b></span>
+</div></header>
+
+<div class="prog-wrap" id="prog-wrap"><div class="wrap">
+  <span id="prog-txt">1/30</span>
+  <div class="prog-track"><div class="prog-bar" id="prog-bar"></div></div>
+  <span id="prog-pct">0%</span>
+</div></div>
+
+<main><div class="wrap">
+
+  <!-- ACCUEIL -->
+  <div id="s-home">
+    <div class="card">
+      <h1>Le conditionnel en français</h1>
+      <p class="sub">Quiz d'entraînement &middot; niveau A2/B1 &middot; 30 questions</p>
+      <svg class="hero" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bannière conditionnel">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2D2D5E"/><stop offset="1" stop-color="#7A6ABE"/>
+          </linearGradient>
+        </defs>
+        <rect width="720" height="200" rx="14" fill="url(#g)"/>
+        <text x="38" y="86" font-family="Playfair Display,serif" font-size="46" font-weight="900" fill="#fff" opacity=".96">Si je pouvais&hellip;</text>
+        <text x="40" y="132" font-family="DM Sans,sans-serif" font-size="22" fill="#fff" opacity=".82">je conjuguerais au conditionnel&nbsp;!</text>
+        <text x="470" y="176" font-family="DM Sans,sans-serif" font-size="15" fill="#fff" opacity=".6">-ais &middot; -ais &middot; -ait &middot; -ions &middot; -iez &middot; -aient</text>
+        <circle cx="640" cy="58" r="40" fill="#fff" opacity=".10"/>
+        <circle cx="678" cy="120" r="22" fill="#fff" opacity=".10"/>
+      </svg>
+      <p class="intro">Ce quiz est organisé en 3 séries. Avant chaque série, un <b>rappel grammatical</b> reste affiché pendant toutes les questions&nbsp;: vous pouvez le consulter à tout moment.</p>
+      <ul class="series-list">
+        <li><span class="n">1</span><span><span class="t">Les demandes polies</span><br><span class="d">Le conditionnel présent pour demander avec politesse.</span></span></li>
+        <li><span class="n">2</span><span><span class="t">Hypothèses — conditionnel présent</span><br><span class="d">Si + imparfait, conditionnel présent.</span></span></li>
+        <li><span class="n">3</span><span><span class="t">Hypothèses — conditionnel passé</span><br><span class="d">Si + plus-que-parfait, conditionnel passé.</span></span></li>
+      </ul>
+      <label class="fld" for="inp-name">Votre prénom et nom</label>
+      <input type="text" id="inp-name" placeholder="Ex. : Marie Dupont" autocomplete="name">
+      <div class="err" id="name-err">Merci d'indiquer votre nom (au moins 2 lettres) pour commencer.</div>
+      <button class="btn" onclick="tryStart()">Commencer le quiz &rarr;</button>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="s-question" style="display:none">
+    <div class="rappel" id="rappel">
+      <div class="rappel-head" onclick="toggleRappel()">
+        <span class="pin">📌</span>
+        <span class="rt"><span id="rappel-title">Rappel</span></span>
+        <span class="arrow" id="rappel-arrow">▲</span>
+      </div>
+      <div class="rappel-body" id="rappel-body"></div>
+    </div>
+    <div class="card">
+      <div class="qbadges">
+        <span class="badge" id="q-part">Série 1/3</span>
+        <span class="badge alt" id="q-num">Question 1/10</span>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <button class="btn nxt" id="nxt" onclick="nextQ()">Continuer &rarr;</button>
+    </div>
+  </div>
+
+  <!-- RESULTATS -->
+  <div id="s-results" style="display:none">
+    <div class="card">
+      <div class="score-big">
+        <div class="score-num" id="res-score">0/30</div>
+        <div class="score-pct" id="res-pct">0%</div>
+      </div>
+      <p class="res-msg"><span id="res-name"></span>, <span id="res-msg">—</span></p>
+      <div id="res-break"></div>
+      <button class="btn" onclick="sendEmail()">✉️ Envoyer mes résultats au formateur</button>
+      <button class="btn sec" onclick="restart()">↺ Recommencer le quiz</button>
+      <p class="foot">Les résultats sont envoyés à r.fabbri@fjt-tarbes.fr via votre messagerie.</p>
+    </div>
+  </div>
+
+</div></main>
+<script>
+var EMAIL="r.fabbri@fjt-tarbes.fr";
+var PARTS=[{"id":"s1","title":"Série 1 · Les demandes polies","rappel":"\n<p><b>Formation :</b> radical du <b>futur</b> + terminaisons de l'<b>imparfait</b> : <i>-ais, -ais, -ait, -ions, -iez, -aient</i>.</p>\n<p class=\"ex\">aimer → j'aimer<b>ais</b> &middot; pouvoir → tu pourr<b>ais</b> &middot; vouloir → nous voudr<b>ions</b></p>\n<p><b>Emploi (demande polie) :</b> pour demander quelque chose avec politesse, on remplace le présent par le conditionnel.</p>\n<ul>\n<li><b>Je voudrais</b>&hellip; (au lieu de «&nbsp;Je veux&nbsp;»)</li>\n<li><b>Pourriez-vous</b> / <b>Pourrais-tu</b>&hellip; ?</li>\n<li><b>Auriez-vous</b>&hellip; ?</li>\n<li><b>J'aimerais</b>&hellip;</li>\n<li><b>Serait-il possible de</b>&hellip; ?</li>\n</ul>\n","questions":[{"q":"Demande polie — mettez «&nbsp;vouloir&nbsp;» au conditionnel présent : «&nbsp;_____ un café, s'il vous plaît.&nbsp;» (je)","o":["Je veux","Je voudrais","Je voudrai","Je voulais"],"a":1,"e":"«&nbsp;Je voudrais&nbsp;» = conditionnel présent de «&nbsp;vouloir&nbsp;», plus poli que «&nbsp;je veux&nbsp;». («&nbsp;voudrai&nbsp;» = futur.)"},{"q":"Demande polie — mettez «&nbsp;pouvoir&nbsp;» au conditionnel présent : «&nbsp;_____ m'aider, s'il vous plaît ?&nbsp;» (vous)","o":["Pouvez-vous","Pourrez-vous","Pouviez-vous","Pourriez-vous"],"a":3,"e":"Conditionnel présent de «&nbsp;pouvoir&nbsp;» à «&nbsp;vous&nbsp;». «&nbsp;Pourrez&nbsp;» = futur, «&nbsp;pouviez&nbsp;» = imparfait."},{"q":"Demande polie — mettez «&nbsp;avoir&nbsp;» au conditionnel présent : «&nbsp;_____-vous l'heure, s'il vous plaît ?&nbsp;»","o":["Auriez","Avez","Aurez","Aviez"],"a":0,"e":"«&nbsp;Auriez&nbsp;» = conditionnel présent de «&nbsp;avoir&nbsp;» à «&nbsp;vous&nbsp;», forme polie pour demander."},{"q":"Souhait poli — mettez «&nbsp;aimer&nbsp;» au conditionnel présent : «&nbsp;_____ réserver une table.&nbsp;» (je)","o":["J'aime","J'aimerai","J'aimerais","J'aimais"],"a":2,"e":"Conditionnel présent de «&nbsp;aimer&nbsp;». «&nbsp;J'aimerais&nbsp;» exprime un souhait poli."},{"q":"Parmi ces phrases, laquelle est la plus polie ?","o":["Donnez-moi du pain.","Pourriez-vous me donner du pain ?","Je veux du pain.","Du pain, vite !"],"a":1,"e":"Le conditionnel («&nbsp;Pourriez-vous&hellip; ?&nbsp;») adoucit la demande ; l'impératif est plus direct."},{"q":"Demande polie — mettez «&nbsp;pouvoir&nbsp;» au conditionnel présent : «&nbsp;Est-ce que vous _____ fermer la fenêtre ?&nbsp;»","o":["pouvez","pourrez","pouviez","pourriez"],"a":3,"e":"Au conditionnel présent : «&nbsp;pourriez&nbsp;». «&nbsp;Pouviez&nbsp;» = imparfait, «&nbsp;pourrez&nbsp;» = futur."},{"q":"Demande polie — mettez «&nbsp;vouloir&nbsp;» au conditionnel présent : «&nbsp;Nous _____ réserver une chambre.&nbsp;»","o":["voulons","voudrons","voudrions","voulions"],"a":2,"e":"Conditionnel présent de «&nbsp;vouloir&nbsp;» à «&nbsp;nous&nbsp;» : voudrions. «&nbsp;Voudrons&nbsp;» = futur."},{"q":"Formule très polie — mettez «&nbsp;avoir&nbsp;» au conditionnel présent : «&nbsp;_____-vous l'amabilité de répondre ?&nbsp;»","o":["Avez","Aurez","Ayez","Auriez"],"a":3,"e":"«&nbsp;Auriez-vous l'amabilité de&hellip;&nbsp;» est une formule très polie (conditionnel de «&nbsp;avoir&nbsp;»)."},{"q":"Demande polie à un ami — mettez «&nbsp;pouvoir&nbsp;» au conditionnel présent : «&nbsp;_____ me prêter ton stylo ?&nbsp;» (tu)","o":["Tu peux","Tu pourrais","Tu pourras","Tu pouvais"],"a":1,"e":"Conditionnel présent de «&nbsp;pouvoir&nbsp;» à «&nbsp;tu&nbsp;» : pourrais. «&nbsp;Pourras&nbsp;» = futur, «&nbsp;pouvais&nbsp;» = imparfait."},{"q":"Demande polie — mettez «&nbsp;être&nbsp;» au conditionnel présent : «&nbsp;_____-il possible d'avoir un reçu ?&nbsp;»","o":["Est","Sera","Serait","Était"],"a":2,"e":"«&nbsp;Serait&nbsp;» = conditionnel présent de «&nbsp;être&nbsp;». «&nbsp;Serait-il possible de&hellip; ?&nbsp;» = demande polie."}]},{"id":"s2","title":"Série 2 · Hypothèses au conditionnel présent","rappel":"\n<p><b>Structure :</b> <span class=\"form\">Si + imparfait , conditionnel présent</span></p>\n<p>&rarr; hypothèse sur le <b>présent</b> ou le <b>futur</b> (situation imaginée, peu probable).</p>\n<p class=\"ex\">Si j'<b>avais</b> le temps, je <b>voyagerais</b>.<br>Si tu <b>travaillais</b> plus, tu <b>réussirais</b>.</p>\n<p class=\"warn\">&#9888; Après «&nbsp;si&nbsp;», <b>jamais</b> de conditionnel : on dit «&nbsp;si j'<b>avais</b>&nbsp;», pas «&nbsp;si j'aurais&nbsp;».</p>\n","questions":[{"q":"Si + imparfait &rarr; conditionnel présent : «&nbsp;Si j'avais le temps, je _____ au cinéma.&nbsp;» (aller)","o":["vais","irai","irais","allais"],"a":2,"e":"Résultat au conditionnel présent : «&nbsp;j'irais&nbsp;». «&nbsp;Irai&nbsp;» = futur, «&nbsp;allais&nbsp;» = imparfait."},{"q":"Dans la phrase «&nbsp;Si + imparfait, &hellip;&nbsp;», le verbe de la proposition principale est au :","o":["conditionnel présent","présent","futur simple","passé composé"],"a":0,"e":"Structure : Si + imparfait, <b>conditionnel présent</b>."},{"q":"Complétez la subordonnée : «&nbsp;Si tu _____ plus, tu réussirais.&nbsp;» (travailler)","o":["travailles","travailleras","travaillerais","travaillais"],"a":3,"e":"Après «&nbsp;si&nbsp;», on met l'imparfait : «&nbsp;si tu travaillais&nbsp;». Jamais «&nbsp;si tu travaillerais&nbsp;»."},{"q":"Hypothèse — «&nbsp;Si nous gagnions au loto, nous _____ une maison.&nbsp;» (acheter)","o":["achèterions","achetons","achèterons","achetions"],"a":0,"e":"Conditionnel présent de «&nbsp;acheter&nbsp;» à «&nbsp;nous&nbsp;» : achèterions. «&nbsp;Achèterons&nbsp;» = futur."},{"q":"Complétez la subordonnée : «&nbsp;Si vous _____ ici, vous verriez la mer.&nbsp;» (être)","o":["êtes","serez","seriez","étiez"],"a":3,"e":"Après «&nbsp;si&nbsp;», imparfait de «&nbsp;être&nbsp;» à «&nbsp;vous&nbsp;» : étiez. («&nbsp;Seriez&nbsp;» = conditionnel, interdit après si.)"},{"q":"Hypothèse — «&nbsp;S'il faisait beau, nous _____ une promenade.&nbsp;» (faire)","o":["ferions","faisons","ferons","faisions"],"a":0,"e":"Conditionnel présent de «&nbsp;faire&nbsp;» à «&nbsp;nous&nbsp;» : ferions. «&nbsp;Ferons&nbsp;» = futur."},{"q":"Quelle phrase est correcte ?","o":["Si j'aurais de l'argent, je voyagerais.","Si j'aurai de l'argent, je voyagerais.","Si j'avais de l'argent, je voyagerais.","Si j'ai eu de l'argent, je voyagerais."],"a":2,"e":"Règle d'or : après «&nbsp;si&nbsp;», jamais de conditionnel. On dit «&nbsp;si j'avais&nbsp;», pas «&nbsp;si j'aurais&nbsp;»."},{"q":"Complétez la subordonnée : «&nbsp;Si elle _____ malade, elle resterait à la maison.&nbsp;» (être)","o":["était","est","sera","serait"],"a":0,"e":"Après «&nbsp;si&nbsp;», imparfait de «&nbsp;être&nbsp;» : était. Le résultat «&nbsp;resterait&nbsp;» est au conditionnel."},{"q":"Hypothèse — «&nbsp;Je _____ très content si tu venais.&nbsp;» (être)","o":["suis","serais","serai","étais"],"a":1,"e":"Conditionnel présent de «&nbsp;être&nbsp;» à «&nbsp;je&nbsp;» : serais. La condition «&nbsp;si tu venais&nbsp;» est à l'imparfait."},{"q":"Complétez la subordonnée : «&nbsp;Si on _____ plus tôt, on ne serait pas en retard.&nbsp;» (partir)","o":["part","partira","partait","partirait"],"a":2,"e":"Après «&nbsp;si&nbsp;», imparfait de «&nbsp;partir&nbsp;» : partait. Le résultat «&nbsp;ne serait pas&nbsp;» est au conditionnel."}]},{"id":"s3","title":"Série 3 · Hypothèses au conditionnel passé","rappel":"\n<p><b>Structure :</b> <span class=\"form\">Si + plus-que-parfait , conditionnel passé</span></p>\n<p>&rarr; hypothèse sur le <b>passé</b> (qui n'a pas eu lieu) : exprime souvent un <b>regret</b> ou un <b>reproche</b>.</p>\n<p class=\"ex\">Si j'<b>avais su</b>, je <b>serais venu(e)</b>.<br>Si tu <b>avais étudié</b>, tu <b>aurais réussi</b>.</p>\n<p><b>Conditionnel passé =</b> <i>avoir</i> ou <i>être</i> au conditionnel présent + participe passé (j'<b>aurais</b> mangé &middot; je <b>serais</b> parti(e)).</p>\n<p class=\"warn\">&#9888; Après «&nbsp;si&nbsp;», on met le <b>plus-que-parfait</b>, jamais le conditionnel.</p>\n","questions":[{"q":"Le conditionnel passé se forme avec :","o":["l'auxiliaire au conditionnel présent + participe passé","l'auxiliaire au présent + participe passé","l'auxiliaire à l'imparfait + participe passé","l'auxiliaire au futur + participe passé"],"a":0,"e":"Conditionnel passé = auxiliaire (avoir/être) au conditionnel présent + participe passé. Ex : j'aurais mangé."},{"q":"Si + plus-que-parfait &rarr; conditionnel passé : «&nbsp;Si j'avais su, je _____ plus tôt.&nbsp;» (venir)","o":["viendrais","serais venu(e)","serai venu(e)","venais"],"a":1,"e":"Conditionnel passé de «&nbsp;venir&nbsp;» (auxiliaire être) : je serais venu(e)."},{"q":"Hypothèse passée — «&nbsp;Si tu avais étudié, tu _____ l'examen.&nbsp;» (réussir)","o":["réussirais","auras réussi","avais réussi","aurais réussi"],"a":3,"e":"Conditionnel passé de «&nbsp;réussir&nbsp;» (auxiliaire avoir) : tu aurais réussi."},{"q":"Dans la phrase «&nbsp;Si + plus-que-parfait, &hellip;&nbsp;», le verbe de la proposition principale est au :","o":["conditionnel passé","conditionnel présent","passé composé","plus-que-parfait"],"a":0,"e":"Structure : Si + plus-que-parfait, <b>conditionnel passé</b>."},{"q":"Complétez la subordonnée : «&nbsp;Si nous _____ le train, nous serions arrivés à l'heure.&nbsp;» (prendre)","o":["prenions","avions pris","avons pris","aurions pris"],"a":1,"e":"Après «&nbsp;si&nbsp;», plus-que-parfait : «&nbsp;si nous avions pris&nbsp;». Le résultat «&nbsp;serions arrivés&nbsp;» est au conditionnel passé."},{"q":"Hypothèse passée — «&nbsp;Elle _____ si elle avait eu le temps.&nbsp;» (téléphoner)","o":["téléphonerait","a téléphoné","avait téléphoné","aurait téléphoné"],"a":3,"e":"Conditionnel passé de «&nbsp;téléphoner&nbsp;» : elle aurait téléphoné. («&nbsp;Avait téléphoné&nbsp;» = plus-que-parfait.)"},{"q":"Quelle phrase est correcte ?","o":["Si j'aurais su, je n'aurais rien dit.","Si j'avais su, je n'avais rien dit.","Si j'avais su, je n'aurais rien dit.","Si j'aurais su, je n'avais rien dit."],"a":2,"e":"Après «&nbsp;si&nbsp;», plus-que-parfait («&nbsp;si j'avais su&nbsp;») ; le résultat au conditionnel passé («&nbsp;je n'aurais rien dit&nbsp;»)."},{"q":"Hypothèse passée — «&nbsp;Si vous étiez venus, vous _____ mes amis.&nbsp;» (rencontrer, vous)","o":["rencontreriez","auriez rencontré","avez rencontré","aviez rencontré"],"a":1,"e":"Conditionnel passé de «&nbsp;rencontrer&nbsp;» à «&nbsp;vous&nbsp;» : vous auriez rencontré."},{"q":"Hypothèse passée — «&nbsp;Si elles avaient révisé, elles _____ moins stressées.&nbsp;» (être, elles)","o":["auraient été","seraient","ont été","avaient été"],"a":0,"e":"Conditionnel passé de «&nbsp;être&nbsp;» à «&nbsp;elles&nbsp;» : elles auraient été."},{"q":"Le conditionnel passé exprime souvent :","o":["une demande polie","un regret ou un reproche sur le passé","un fait certain dans le futur","une action habituelle"],"a":1,"e":"Le conditionnel passé exprime souvent un regret ou un reproche sur une action passée («&nbsp;j'aurais dû&hellip;&nbsp;»)."}]}];
+
+var curPart=0, curQ=0, totalScore=0, answered=false, appName="", rappelOpen=true;
+var partScores=[0,0,0];
+var TOTAL=0; PARTS.forEach(function(p){ TOTAL+=p.questions.length; });
+var LETTERS=["A","B","C","D"];
+
+function showScreen(id){
+  ["s-home","s-question","s-results"].forEach(function(s){ document.getElementById(s).style.display="none"; });
+  document.getElementById(id).style.display="block";
+  document.getElementById("prog-wrap").style.display=(id==="s-question")?"block":"none";
+  window.scrollTo(0,0);
+}
+
+function tryStart(){
+  var n=document.getElementById("inp-name").value.trim();
+  if(!n || n.length<2){
+    document.getElementById("name-err").style.display="block";
+    document.getElementById("inp-name").focus();
+    return;
+  }
+  document.getElementById("name-err").style.display="none";
+  appName=n; curPart=0; curQ=0; totalScore=0; partScores=[0,0,0];
+  showScreen("s-question");
+  loadPartAndQ();
+}
+
+function applyRappel(){
+  document.getElementById("rappel-body").style.display=rappelOpen?"block":"none";
+  document.getElementById("rappel-arrow").textContent=rappelOpen?"▲":"▼";
+}
+function toggleRappel(){ rappelOpen=!rappelOpen; applyRappel(); }
+
+function loadPartAndQ(){
+  var part=PARTS[curPart];
+  var q=part.questions[curQ];
+  answered=false;
+
+  // Rappel grammatical (visible pendant toute la série, ré-ouvert à chaque nouvelle série)
+  document.getElementById("rappel-title").textContent=part.title;
+  document.getElementById("rappel-body").innerHTML=part.rappel;
+  if(curQ===0){ rappelOpen=true; }
+  applyRappel();
+
+  // Badges
+  document.getElementById("q-part").textContent="Série "+(curPart+1)+"/"+PARTS.length;
+  document.getElementById("q-num").textContent="Question "+(curQ+1)+"/"+part.questions.length;
+
+  // Énoncé
+  document.getElementById("q-text").innerHTML=q.q;
+
+  // Options
+  var box=document.getElementById("opts");
+  box.innerHTML="";
+  q.o.forEach(function(txt,i){
+    var b=document.createElement("button");
+    b.className="opt";
+    b.onclick=(function(idx){ return function(){ selOpt(idx,this); }; })(i);
+    var sp=document.createElement("span"); sp.className="ltr"; sp.textContent=LETTERS[i];
+    var tx=document.createElement("span"); tx.className="otxt"; tx.innerHTML=txt;
+    b.appendChild(sp); b.appendChild(tx);
+    box.appendChild(b);
+  });
+
+  // Feedback + bouton
+  var fb=document.getElementById("fb"); fb.className="fb"; fb.innerHTML="";
+  document.getElementById("nxt").classList.remove("on");
+
+  // Progression
+  var gi=0; for(var p=0;p<curPart;p++){ gi+=PARTS[p].questions.length; } gi+=curQ;
+  var pct=Math.round(gi/TOTAL*100);
+  document.getElementById("prog-bar").style.width=pct+"%";
+  document.getElementById("prog-txt").textContent=(gi+1)+"/"+TOTAL;
+  document.getElementById("prog-pct").textContent=pct+"%";
+  window.scrollTo(0,0);
+}
+
+function selOpt(i,btn){
+  if(answered) return;
+  answered=true;
+  var q=PARTS[curPart].questions[curQ];
+  var btns=document.querySelectorAll(".opt");
+  btns.forEach(function(b){ b.disabled=true; });
+  var ok=(i===q.a);
+  if(ok){ btn.classList.add("ok"); totalScore++; partScores[curPart]++; }
+  else { btn.classList.add("ko"); btns[q.a].classList.add("show-ok"); }
+  var fb=document.getElementById("fb");
+  fb.className="fb on "+(ok?"ok":"ko");
+  fb.innerHTML="<strong>"+(ok?"✅ Bonne réponse !":"❌ Réponse incorrecte.")+"</strong> "+q.e;
+  document.getElementById("nxt").classList.add("on");
+}
+
+function nextQ(){
+  curQ++;
+  if(curQ>=PARTS[curPart].questions.length){
+    curPart++;
+    curQ=0;                       // RÈGLE 3 : reset obligatoire
+    if(curPart>=PARTS.length){ showResults(); return; }
+  }
+  loadPartAndQ();
+}
+
+function showResults(){
+  showScreen("s-results");
+  var pct=Math.round(totalScore/TOTAL*100);
+  document.getElementById("res-score").textContent=totalScore+"/"+TOTAL;
+  document.getElementById("res-pct").textContent=pct+"%";
+  document.getElementById("res-name").textContent=appName;
+  var msg;
+  if(pct>=80) msg="excellent ! Vous maîtrisez le conditionnel.";
+  else if(pct>=60) msg="bon travail. Revoyez les points encore fragiles.";
+  else if(pct>=40) msg="encore un effort : relisez les rappels grammaticaux.";
+  else msg="reprenez les règles avec votre formateur, puis recommencez.";
+  document.getElementById("res-msg").textContent=msg;
+  var box=document.getElementById("res-break"); box.innerHTML="";
+  PARTS.forEach(function(p,idx){
+    var sc=partScores[idx], tot=p.questions.length;
+    var pp=Math.round(sc/tot*100);
+    var cls=pp>=75?"g":(pp>=50?"m":"l");
+    var row=document.createElement("div"); row.className="brk";
+    row.innerHTML="<div class='brk-top'><span class='brk-name'>"+p.title+"</span>"+
+                  "<span class='brk-sc'>"+sc+"/"+tot+"</span></div>"+
+                  "<div class='bt'><div class='bf "+cls+"' style='width:"+pp+"%'></div></div>";
+    box.appendChild(row);
+  });
+}
+
+function sendEmail(){
+  var pct=Math.round(totalScore/TOTAL*100);
+  var body="Résultats – Quiz Le conditionnel (A2/B1)\n\n";
+  body+="Apprenant : "+appName+"\n";
+  body+="Score global : "+totalScore+"/"+TOTAL+" ("+pct+"%)\n\n";
+  body+="Détail par série :\n";
+  PARTS.forEach(function(p,idx){
+    body+="- "+p.title+" : "+partScores[idx]+"/"+p.questions.length+"\n";
+  });
+  window.location.href="mailto:"+EMAIL
+    +"?subject="+encodeURIComponent("[Quiz Conditionnel] "+appName+" – "+pct+"%")
+    +"&body="+encodeURIComponent(body);
+}
+
+function restart(){
+  showScreen("s-home");
+  document.getElementById("inp-name").value="";
+  rappelOpen=true;
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+  var inp=document.getElementById("inp-name");
+  if(inp){ inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ tryStart(); } }); }
+});
+
+</script>
+</body>
+</html>
